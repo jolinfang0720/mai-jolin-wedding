@@ -596,34 +596,48 @@
         </div>
         <div class="tv-fw-tie">🎆 婚禮 16:15 散會後,開車約 40 分鐘到宜野灣,正好接著看沖繩夜空的萬發煙火 —— 為這一天畫下最浪漫的句點。</div>
         <div class="tv-fw-btns">
-          <a class="tv-btn-gold" href="https://www.klook.com/zh-TW/activity/83619-ryukyu-kaiensai/" target="_blank" rel="noopener">Klook 購票 →</a>
-          <a class="tv-btn-gold" href="https://www.kkday.com/zh-tw/product/573867" target="_blank" rel="noopener">KKday 購票 →</a>
-          <a class="tv-btn-ghost" href="https://events.myfunnow.com/kaiensai" target="_blank" rel="noopener">FunNow(有對號座)→</a>
-          <a class="tv-btn-ghost" href="https://www.ryukyu-kaiensai.com/" target="_blank" rel="noopener">活動官網 →</a>
+          <a class="tv-btn-gold" href="https://www.ryukyu-kaiensai.com/" target="_blank" rel="noopener">購票資訊(官網)→</a>
+          <a class="tv-btn-ghost" href="https://events.myfunnow.com/kaiensai" target="_blank" rel="noopener">FunNow →</a>
         </div>
-        <p class="tv-fw-note">台灣賓客建議透過 <b>Klook / KKday</b>(門票 + 那霸來回接駁,中文介面、可刷台灣卡);想要指定好位子可選 <b>FunNow</b> 的對號座。<br>※ 官方「チケットぴあ」售票頁僅限日本居住者,海外無法直接購買。</p>
+        <p class="tv-fw-note">台灣賓客可先看 <b>官網</b> 最新資訊;待 <b>Klook / KKday</b> 2027 場次開賣後,即可中文購票(門票 + 那霸來回接駁、可刷台灣卡),<b>FunNow</b> 也是海外可用的購票管道。<br>※ 官方「チケットぴあ」售票頁僅限日本居住者,海外無法直接購買。</p>
       </div>
     </div>
 
-    <!-- 即時天氣(串接日本氣象廳) -->
-    <div class="tv-wx">
+    <!-- 即時天氣(串接日本氣象廳,點擊前往完整預報) -->
+    <a class="tv-wx" id="tvWx" href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&amp;area_code=471000" target="_blank" rel="noopener">
       <div class="tv-wx-head">
         <span class="t">沖繩即時天氣</span>
-        <span class="src">SOURCE · 日本氣象廳 JMA</span>
+        <span class="src">日本氣象廳 JMA ↗</span>
       </div>
       <div class="tv-wx-days" id="tvWxDays">
         <div class="tv-wx-day"><p class="dy">今日</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
         <div class="tv-wx-day"><p class="dy">明日</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
         <div class="tv-wx-day"><p class="dy">後天</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
       </div>
-      <p class="tv-wx-upd" id="tvWxUpd">沖繩本島中南部 · 載入中…</p>
-    </div>
+      <p class="tv-wx-upd" id="tvWxUpd">沖繩本島中南部 · 載入中…　·　點擊看完整預報 ↗</p>
+    </a>
 
     <!-- 旅遊提醒 -->
     <div class="tv-tips">
       <div class="tv-tip"><p class="k">WEATHER · 四月天氣</p><p class="h">約 21–25°C,舒適宜人</p><p class="b">海島型氣候偶有陣雨,建議洋蔥式穿搭 + 一件薄外套,並帶把折傘。</p></div>
-      <div class="tv-tip"><p class="k">TIME · 時差</p><p class="h">台灣 +1 小時</p><p class="b">日本比台灣快 1 小時,婚禮 14:30(日本時間)= 台灣 13:30,記得調錶。</p></div>
-      <div class="tv-tip"><p class="k">MONEY · 貨幣</p><p class="h">日圓 JPY</p><p class="b">多數店家可刷卡,但小店/攤販建議備現金;機場、便利商店皆可換匯或提款。</p></div>
+      <div class="tv-tip tv-tip-live">
+        <p class="k">TIME · 當地時間</p>
+        <div class="tv-clock">
+          <div class="tv-clk-row"><span class="z">台灣</span><span class="tm" id="clkTW">--:--:--</span></div>
+          <div class="tv-clk-row"><span class="z">日本</span><span class="tm" id="clkJP">--:--:--</span></div>
+        </div>
+        <p class="tv-clk-note">日本比台灣快 1 小時 · 婚禮 14:30(日)＝台灣 13:30</p>
+      </div>
+      <div class="tv-tip tv-tip-live">
+        <p class="k">MONEY · 即時匯率</p>
+        <p class="tv-fx-rate"><b id="fxRateMain">1 TWD ≈ — JPY</b><span id="fxRateSub">100 JPY ≈ — TWD</span></p>
+        <div class="tv-fx-conv">
+          <label class="tv-fx-f"><span>台幣 TWD</span><input id="fxTWD" type="number" inputmode="decimal" min="0" value="1000" aria-label="台幣金額"></label>
+          <span class="tv-fx-sw" aria-hidden="true">⇌</span>
+          <label class="tv-fx-f"><span>日圓 JPY</span><input id="fxJPY" type="number" inputmode="decimal" min="0" aria-label="日圓金額"></label>
+        </div>
+        <p class="tv-fx-upd" id="fxUpd">載入匯率中…</p>
+      </div>
       <div class="tv-tip"><p class="k">TRANSPORT · 交通</p><p class="h">單軌電車 or 自駕</p><p class="b">那霸市區可搭單軌 YUI RAIL;想跑遠一點(教堂、景點)建議租車自駕最方便。</p></div>
     </div>
 

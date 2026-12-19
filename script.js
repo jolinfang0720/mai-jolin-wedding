@@ -285,17 +285,83 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
         }
       } catch (e) {}
 
+      // date -> "M/D(週X)" using the calendar date (tz-safe), highlight today
+      const WD = ['日','一','二','三','四','五','六'];
+      const fmtDay = iso => {
+        const p = (iso || '').slice(0,10).split('-').map(Number);
+        if (p.length < 3 || !p[0]) return '';
+        const w = new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay();
+        return p[1] + '/' + p[2] + '(' + WD[w] + ')';
+      };
+      const tkyToday = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Tokyo' });
+
       for (let i = 0; i < 3 && i < codes.length; i++) {
         const c = cells[i];
-        c.querySelector('.dy').textContent = labels[i];
+        const dISO = (defs[i] || '').slice(0,10);
+        c.querySelector('.dy').textContent = fmtDay(defs[i]) || labels[i];
+        c.classList.toggle('today', dISO === tkyToday);
         c.querySelector('.tv-wx-ic').innerHTML = ICONS[String(codes[i])[0]] || ICONS['2'];
         c.querySelector('.ws').textContent = zh(ws[i]).slice(0, 8);
-        const tp = tmap[(defs[i] || '').slice(0,10)];
+        const tp = tmap[dISO];
         c.querySelector('.tp').innerHTML = tp
           ? '<span class="hi">' + tp.hi + '°</span> / <span class="lo">' + tp.lo + '°</span>'
           : '<span style="color:#9b8a6f;font-size:12px">—</span>';
       }
-      if (upd) upd.textContent = '沖繩本島中南部 · 更新於 ' + d[0].reportDatetime.slice(5,16).replace('T',' ');
+      if (upd) upd.textContent = '沖繩本島中南部 · 更新於 ' + d[0].reportDatetime.slice(5,16).replace('T',' ') + '　·　點擊看完整預報 ↗';
     })
     .catch(() => { if (upd) upd.textContent = '沖繩本島中南部 · 天氣資料暫時無法載入'; });
+})();
+
+// ============== DUAL CLOCK (台灣 / 日本, live) ==============
+(function initClock(){
+  const tw = document.getElementById('clkTW');
+  const jp = document.getElementById('clkJP');
+  if (!tw || !jp) return;
+  const fmt = tz => { try { return new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour12:false }); } catch(e){ return '--:--:--'; } };
+  const tick = () => { tw.textContent = fmt('Asia/Taipei'); jp.textContent = fmt('Asia/Tokyo'); };
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ============== LIVE FX (TWD <-> JPY) + CONVERTER ==============
+(function initFx(){
+  const twd  = document.getElementById('fxTWD');
+  const jpy  = document.getElementById('fxJPY');
+  const main = document.getElementById('fxRateMain');
+  const sub  = document.getElementById('fxRateSub');
+  const upd  = document.getElementById('fxUpd');
+  if (!twd || !jpy) return;
+
+  let rate = 0; // JPY per 1 TWD
+  const fmtN = (n, d) => (isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits:d }) : '—');
+  const fromTWD = () => { if (!rate) return; const v = parseFloat(twd.value); jpy.value = isFinite(v) ? Math.round(v*rate) : ''; };
+  const fromJPY = () => { if (!rate) return; const v = parseFloat(jpy.value); twd.value = isFinite(v) ? +(v/rate).toFixed(1) : ''; };
+  twd.addEventListener('input', fromTWD);
+  jpy.addEventListener('input', fromJPY);
+
+  const apply = (r, when) => {
+    if (!(r > 0)) return;
+    rate = r;
+    main.textContent = '1 TWD ≈ ' + fmtN(r, 2) + ' JPY';
+    sub.textContent  = '100 JPY ≈ ' + fmtN(100/r, 1) + ' TWD';
+    if (upd) upd.textContent = '即時匯率' + (when ? ' · ' + when + ' 更新' : '');
+    fromTWD();
+  };
+
+  const load = () => {
+    fetch('https://open.er-api.com/v6/latest/TWD')
+      .then(r => r.json())
+      .then(d => {
+        if (d && d.rates && d.rates.JPY) apply(d.rates.JPY, (d.time_last_update_utc || '').slice(5,16));
+        else throw new Error('no rate');
+      })
+      .catch(() => {
+        fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json')
+          .then(r => r.json())
+          .then(d => { if (d && d.twd && d.twd.jpy) apply(d.twd.jpy, (d.date || '').slice(5)); else throw 0; })
+          .catch(() => { if (upd) upd.textContent = '匯率暫時無法載入,請以銀行牌告為準'; });
+      });
+  };
+  load();
+  setInterval(load, 30 * 60 * 1000); // refresh every 30 min
 })();
