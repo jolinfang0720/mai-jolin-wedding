@@ -238,7 +238,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     '3':'<svg viewBox="0 0 24 24" fill="none" stroke="#6b93b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h9a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 6 6.5 3.75 3.75 0 0 0 7 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',
     '4':'<svg viewBox="0 0 24 24" fill="none" stroke="#88a9c4" stroke-width="1.6" stroke-linecap="round"><path d="M7 15h9a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 6 6.5 3.75 3.75 0 0 0 7 15z"/><path d="M10 19h.01M13 20h.01M16 19h.01"/></svg>'
   };
-  const zh = s => (s||'').replace(/　/g,' ').replace(/くもり/g,'多雲').replace(/時々/g,'時').replace(/一時/g,'短暫').replace(/のち/g,'轉').replace(/後/g,'轉').replace(/所により/g,'局部').replace(/を伴う/g,'').replace(/非常に/g,'').trim();
+  const zh = s => (s||'')
+    .replace(/[　\s]+/g,'')
+    .replace(/のち/g,'轉').replace(/時々/g,'時').replace(/一時/g,'短暫')
+    .replace(/くもり/g,'多雲').replace(/晴れ/g,'晴').replace(/雪/g,'雪')
+    .replace(/所により雨や雷雨/g,'局部雷雨').replace(/所により/g,'')
+    .replace(/を伴う/g,'').replace(/非常に/g,'').replace(/後/g,'轉')
+    // drop any leftover Japanese time-phrases (朝から昼, にかけて …); keep only the weather essentials
+    .replace(/[^晴多雲雨雪雷時轉短暫局部]/g,'');
   const setIcons = () => wrap.querySelectorAll('.tv-wx-ic').forEach(e => { if(!e.innerHTML.trim()) e.innerHTML = ICONS[e.dataset.ic] || ICONS['2']; });
   setIcons();
 
@@ -250,22 +257,44 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
       const codes = area.weatherCodes, ws = area.weathers, defs = ts.timeDefines;
       const cells = wrap.querySelectorAll('.tv-wx-day');
       const labels = ['今日','明日','後天'];
+
+      // Build date -> {hi,lo}. Daily series is authoritative for today/tomorrow;
+      // the weekly series fills later dates (and leaves today/tomorrow blank).
+      const tmap = {};
+      const add = (date, v) => {
+        if (v === '' || v == null) return;
+        const n = +v; if (isNaN(n)) return;
+        if (!tmap[date]) tmap[date] = { hi:n, lo:n };
+        else { tmap[date].hi = Math.max(tmap[date].hi, n); tmap[date].lo = Math.min(tmap[date].lo, n); }
+      };
+      try {
+        const dt = d[0].timeSeries.find(t => t.areas && t.areas[0].temps);
+        if (dt) {
+          const da = dt.areas.find(a => /那覇/.test(a.area.name)) || dt.areas[0];
+          dt.timeDefines.forEach((td, i) => add(td.slice(0,10), da.temps[i]));
+        }
+      } catch (e) {}
+      try {
+        const wk = d[1].timeSeries.find(t => t.areas && t.areas[0].tempsMax);
+        if (wk) {
+          const wa = wk.areas.find(a => /那覇|沖/.test(a.area.name)) || wk.areas[0];
+          wk.timeDefines.forEach((td, i) => {
+            const date = td.slice(0,10);
+            if (!tmap[date]) { add(date, wa.tempsMax[i]); add(date, wa.tempsMin[i]); }
+          });
+        }
+      } catch (e) {}
+
       for (let i = 0; i < 3 && i < codes.length; i++) {
         const c = cells[i];
         c.querySelector('.dy').textContent = labels[i];
         c.querySelector('.tv-wx-ic').innerHTML = ICONS[String(codes[i])[0]] || ICONS['2'];
-        c.querySelector('.ws').textContent = zh(ws[i]).slice(0, 10);
-        c.querySelector('.tp').innerHTML = '<span style="color:#9b8a6f;font-size:12px">—</span>';
+        c.querySelector('.ws').textContent = zh(ws[i]).slice(0, 8);
+        const tp = tmap[(defs[i] || '').slice(0,10)];
+        c.querySelector('.tp').innerHTML = tp
+          ? '<span class="hi">' + tp.hi + '°</span> / <span class="lo">' + tp.lo + '°</span>'
+          : '<span style="color:#9b8a6f;font-size:12px">—</span>';
       }
-      // temps from weekly forecast (那覇/沖縄)
-      try {
-        const wk = d[1].timeSeries.find(t => t.areas && t.areas[0].tempsMax);
-        const na = wk.areas.find(a => /那覇|沖/.test(a.area.name)) || wk.areas[0];
-        cells.forEach((c, i) => {
-          const hi = na.tempsMax[i], lo = na.tempsMin[i];
-          if (hi || lo) c.querySelector('.tp').innerHTML = (hi ? '<span class="hi">'+hi+'°</span>' : '') + (lo ? ' / <span class="lo">'+lo+'°</span>' : '');
-        });
-      } catch (e) {}
       if (upd) upd.textContent = '沖繩本島中南部 · 更新於 ' + d[0].reportDatetime.slice(5,16).replace('T',' ');
     })
     .catch(() => { if (upd) upd.textContent = '沖繩本島中南部 · 天氣資料暫時無法載入'; });
