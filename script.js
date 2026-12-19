@@ -215,3 +215,58 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });
+
+// ============== BACK TO TOP ==============
+(function initToTop(){
+  const btn = document.getElementById('toTop');
+  if (!btn) return;
+  const onScroll = () => { if (window.scrollY > 600) btn.classList.add('show'); else btn.classList.remove('show'); };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+  btn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+})();
+
+// ============== OKINAWA WEATHER (氣象廳 / JMA, live) ==============
+(function initWeather(){
+  const wrap = document.getElementById('tvWxDays');
+  const upd  = document.getElementById('tvWxUpd');
+  if (!wrap) return;
+
+  const ICONS = {
+    '1':'<svg viewBox="0 0 24 24" fill="none" stroke="#d9a441" stroke-width="1.6"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></g></svg>',
+    '2':'<svg viewBox="0 0 24 24" fill="none" stroke="#9aa2ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h9a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 6 9.5 3.75 3.75 0 0 0 7 18z"/></svg>',
+    '3':'<svg viewBox="0 0 24 24" fill="none" stroke="#6b93b3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h9a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 6 6.5 3.75 3.75 0 0 0 7 15z"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5"/></svg>',
+    '4':'<svg viewBox="0 0 24 24" fill="none" stroke="#88a9c4" stroke-width="1.6" stroke-linecap="round"><path d="M7 15h9a4 4 0 0 0 .4-7.98A5.5 5.5 0 0 0 6 6.5 3.75 3.75 0 0 0 7 15z"/><path d="M10 19h.01M13 20h.01M16 19h.01"/></svg>'
+  };
+  const zh = s => (s||'').replace(/　/g,' ').replace(/くもり/g,'多雲').replace(/時々/g,'時').replace(/一時/g,'短暫').replace(/のち/g,'轉').replace(/後/g,'轉').replace(/所により/g,'局部').replace(/を伴う/g,'').replace(/非常に/g,'').trim();
+  const setIcons = () => wrap.querySelectorAll('.tv-wx-ic').forEach(e => { if(!e.innerHTML.trim()) e.innerHTML = ICONS[e.dataset.ic] || ICONS['2']; });
+  setIcons();
+
+  fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/471000.json')
+    .then(r => r.json())
+    .then(d => {
+      const ts = d[0].timeSeries[0];
+      const area = ts.areas.find(a => a.area.code === '471010') || ts.areas[0];
+      const codes = area.weatherCodes, ws = area.weathers, defs = ts.timeDefines;
+      const cells = wrap.querySelectorAll('.tv-wx-day');
+      const labels = ['今日','明日','後天'];
+      for (let i = 0; i < 3 && i < codes.length; i++) {
+        const c = cells[i];
+        c.querySelector('.dy').textContent = labels[i];
+        c.querySelector('.tv-wx-ic').innerHTML = ICONS[String(codes[i])[0]] || ICONS['2'];
+        c.querySelector('.ws').textContent = zh(ws[i]).slice(0, 10);
+        c.querySelector('.tp').innerHTML = '<span style="color:#9b8a6f;font-size:12px">—</span>';
+      }
+      // temps from weekly forecast (那覇/沖縄)
+      try {
+        const wk = d[1].timeSeries.find(t => t.areas && t.areas[0].tempsMax);
+        const na = wk.areas.find(a => /那覇|沖/.test(a.area.name)) || wk.areas[0];
+        cells.forEach((c, i) => {
+          const hi = na.tempsMax[i], lo = na.tempsMin[i];
+          if (hi || lo) c.querySelector('.tp').innerHTML = (hi ? '<span class="hi">'+hi+'°</span>' : '') + (lo ? ' / <span class="lo">'+lo+'°</span>' : '');
+        });
+      } catch (e) {}
+      if (upd) upd.textContent = '沖繩本島中南部 · 更新於 ' + d[0].reportDatetime.slice(5,16).replace('T',' ');
+    })
+    .catch(() => { if (upd) upd.textContent = '沖繩本島中南部 · 天氣資料暫時無法載入'; });
+})();

@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Josefin+Sans:wght@400;500&family=Noto+Serif+TC:wght@300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 </head>
 <body>
 
@@ -40,6 +41,7 @@
       <li><a href="#route">交通</a></li>
       <li><a href="#flights">機票</a></li>
       <li><a href="#hotel">住宿</a></li>
+      <li><a href="#travel">順遊</a></li>
       <li><a href="#cookies">喜餅</a></li>
       <li><a href="#contact">聯絡</a></li>
     </ul>
@@ -61,6 +63,7 @@
     <li><a href="#route">交通 <span class="o-en">Journey</span></a></li>
     <li><a href="#flights">機票 <span class="o-en">Flights</span></a></li>
     <li><a href="#hotel">住宿 <span class="o-en">Hotel</span></a></li>
+    <li><a href="#travel">順遊 <span class="o-en">Explore</span></a></li>
     <li><a href="#cookies">喜餅 <span class="o-en">Cookies</span></a></li>
     <li><a href="#contact">聯絡 <span class="o-en">Contact</span></a></li>
   </ul>
@@ -572,6 +575,73 @@
   </div>
 </section>
 
+<!-- ====== TRAVEL / 沖繩順遊 ====== -->
+<section id="travel" class="section section-travel">
+  <div class="container">
+    <p class="eyebrow">MAKE IT A TRIP · 把觀禮當作旅程的一小站</p>
+    <h2 class="section-title">沖繩順遊 &amp; 旅遊提醒</h2>
+    <div class="ornament"><span></span><span class="diamond"></span><span></span></div>
+    <p class="tv-lead">既然都飛來沖繩了,就留幾天好好享受吧。我們整理了一些在地資訊,願這趟旅行成為你我共同的美好回憶。</p>
+
+    <!-- 煙火 -->
+    <div class="tv-fw">
+      <div class="tv-fw-in">
+        <span class="tv-fw-badge">婚禮當晚 · <b>就在同一天 4 / 17</b></span>
+        <h3 class="tv-fw-title">琉球海炎祭 2027</h3>
+        <p class="tv-fw-sub">RYUKYU KAIENSAI · 日本最早的夏季大型煙火</p>
+        <div class="tv-fw-grid">
+          <div class="tv-fw-item"><p class="k">DATE</p><p class="v">2027.04.17(六)<br>15:00 開場 · 19:00 開演</p></div>
+          <div class="tv-fw-item"><p class="k">VENUE</p><p class="v">宜野灣海濱公園<br>トロピカルビーチ</p></div>
+          <div class="tv-fw-item"><p class="k">HIGHLIGHT</p><p class="v">約 10,000 發煙火<br>與音樂同步演出</p></div>
+        </div>
+        <div class="tv-fw-tie">🎆 婚禮 16:15 散會後,開車約 40 分鐘到宜野灣,正好接著看沖繩夜空的萬發煙火 —— 為這一天畫下最浪漫的句點。</div>
+        <div class="tv-fw-btns">
+          <a class="tv-btn-gold" href="https://www.klook.com/zh-TW/activity/83619-ryukyu-kaiensai/" target="_blank" rel="noopener">Klook 購票 →</a>
+          <a class="tv-btn-gold" href="https://www.kkday.com/zh-tw/product/573867" target="_blank" rel="noopener">KKday 購票 →</a>
+          <a class="tv-btn-ghost" href="https://events.myfunnow.com/kaiensai" target="_blank" rel="noopener">FunNow(有對號座)→</a>
+          <a class="tv-btn-ghost" href="https://www.ryukyu-kaiensai.com/" target="_blank" rel="noopener">活動官網 →</a>
+        </div>
+        <p class="tv-fw-note">台灣賓客建議透過 <b>Klook / KKday</b>(門票 + 那霸來回接駁,中文介面、可刷台灣卡);想要指定好位子可選 <b>FunNow</b> 的對號座。<br>※ 官方「チケットぴあ」售票頁僅限日本居住者,海外無法直接購買。</p>
+      </div>
+    </div>
+
+    <!-- 即時天氣(串接日本氣象廳) -->
+    <div class="tv-wx">
+      <div class="tv-wx-head">
+        <span class="t">沖繩即時天氣</span>
+        <span class="src">SOURCE · 日本氣象廳 JMA</span>
+      </div>
+      <div class="tv-wx-days" id="tvWxDays">
+        <div class="tv-wx-day"><p class="dy">今日</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
+        <div class="tv-wx-day"><p class="dy">明日</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
+        <div class="tv-wx-day"><p class="dy">後天</p><div class="tv-wx-ic" data-ic="2"></div><p class="ws">—</p><p class="tp">—</p></div>
+      </div>
+      <p class="tv-wx-upd" id="tvWxUpd">沖繩本島中南部 · 載入中…</p>
+    </div>
+
+    <!-- 旅遊提醒 -->
+    <div class="tv-tips">
+      <div class="tv-tip"><p class="k">WEATHER · 四月天氣</p><p class="h">約 21–25°C,舒適宜人</p><p class="b">海島型氣候偶有陣雨,建議洋蔥式穿搭 + 一件薄外套,並帶把折傘。</p></div>
+      <div class="tv-tip"><p class="k">TIME · 時差</p><p class="h">台灣 +1 小時</p><p class="b">日本比台灣快 1 小時,婚禮 14:30(日本時間)= 台灣 13:30,記得調錶。</p></div>
+      <div class="tv-tip"><p class="k">MONEY · 貨幣</p><p class="h">日圓 JPY</p><p class="b">多數店家可刷卡,但小店/攤販建議備現金;機場、便利商店皆可換匯或提款。</p></div>
+      <div class="tv-tip"><p class="k">TRANSPORT · 交通</p><p class="h">單軌電車 or 自駕</p><p class="b">那霸市區可搭單軌 YUI RAIL;想跑遠一點(教堂、景點)建議租車自駕最方便。</p></div>
+    </div>
+
+    <!-- 租車 -->
+    <div class="tv-rc">
+      <p class="tv-rc-title">🚗 租車推薦</p>
+      <div class="tv-rc-grid">
+        <a class="tv-rc-card" href="https://www.otsinternational.jp/otsrentacar/tw/" target="_blank" rel="noopener"><p class="n">OTS 租車 <em>OTS</em></p><p class="d">台灣旅客最愛,中文預約、機場免費接駁</p><span class="ar">前往預約 →</span></a>
+        <a class="tv-rc-card" href="https://tw.tabirai.net/car/okinawa/" target="_blank" rel="noopener"><p class="n">Tabirai <em>比價平台</em></p><p class="d">中文介面,一次比各家價格與保險方案</p><span class="ar">前往比價 →</span></a>
+        <a class="tv-rc-card" href="https://www.timescar-rental.com/" target="_blank" rel="noopener"><p class="n">Times <em>タイムズ</em></p><p class="d">日本大型連鎖,據點多、車況新</p><span class="ar">前往預約 →</span></a>
+        <a class="tv-rc-card" href="https://car.orix.co.jp/tw/" target="_blank" rel="noopener"><p class="n">ORIX 租車 <em>オリックス</em></p><p class="d">外語專用櫃檯,常有刷卡優惠</p><span class="ar">前往預約 →</span></a>
+        <a class="tv-rc-card" href="https://rent.toyota.co.jp/zh-tw/" target="_blank" rel="noopener"><p class="n">Toyota 租車 <em>トヨタ</em></p><p class="d">機場近、車種齊全,品質穩定</p><span class="ar">前往預約 →</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ====== COOKIES ====== -->
 <section id="cookies" class="section section-cookies">
   <div class="section-bg-soft zoom-slow" style="background-image:url('cookies.png')"></div>
@@ -693,6 +763,8 @@
     </div>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到頂端">↑</button>
 
 <script src="script.js"></script>
 </body>

@@ -2046,3 +2046,92 @@ img{max-width:100%;display:block}
   .v-name{font-size:15px;min-height:1.9em}
   .v-role-tc{font-size:10.5px;letter-spacing:.12em}
 }
+
+/* ============== TRAVEL / 沖繩順遊 ============== */
+.section-travel{background:var(--cream)}
+.tv-lead{
+  text-align:center;max-width:600px;margin:0 auto 54px;
+  color:var(--umber);font-size:15.5px;letter-spacing:.04em;line-height:2;font-weight:300;
+}
+/* 煙火 feature card */
+.tv-fw{
+  position:relative;border-radius:10px;overflow:hidden;margin-bottom:34px;
+  background:radial-gradient(130% 90% at 80% 0%,rgba(212,184,120,.14),transparent 55%),linear-gradient(160deg,#3a4761,#2c3850 55%,#1f2a3d);
+  box-shadow:0 24px 54px rgba(15,22,38,.3);color:#f3ead9;
+}
+.tv-fw-in{padding:40px 44px}
+.tv-fw-badge{display:inline-block;font-family:var(--serif-en);font-size:12px;letter-spacing:.28em;color:#e8d3a1;border:1px solid rgba(232,211,161,.5);border-radius:30px;padding:6px 16px;margin-bottom:18px}
+.tv-fw-badge b{color:#fff;font-weight:600}
+.tv-fw-title{font-family:var(--display);font-size:30px;letter-spacing:.06em;color:#fff;margin-bottom:6px}
+.tv-fw-sub{font-family:var(--serif-en);font-style:italic;font-size:15px;color:#e8d3a1;margin-bottom:22px;letter-spacing:.06em}
+.tv-fw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 22px;margin-bottom:24px}
+.tv-fw-item .k{font-family:var(--serif-en);font-size:10.5px;letter-spacing:.28em;color:#e8d3a1;margin-bottom:5px}
+.tv-fw-item .v{font-size:14.5px;color:#ede3d0;letter-spacing:.04em;line-height:1.5}
+.tv-fw-tie{background:rgba(255,255,255,.06);border-left:2px solid #e8d3a1;padding:14px 18px;border-radius:2px;margin-bottom:24px;font-size:14px;color:#f1e7d5;line-height:1.7}
+.tv-fw-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.tv-btn-gold{display:inline-block;background:linear-gradient(180deg,#e2c57f,#cfa85c);color:#2a2033;font-family:var(--serif-tc);font-weight:500;font-size:13.5px;letter-spacing:.1em;padding:12px 24px;border-radius:30px;transition:.25s ease}
+.tv-btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.tv-btn-ghost{display:inline-block;border:1px solid rgba(232,211,161,.55);color:#e8d3a1;font-family:var(--serif-tc);font-size:13.5px;letter-spacing:.1em;padding:12px 22px;border-radius:30px;transition:.25s ease}
+.tv-btn-ghost:hover{background:rgba(232,211,161,.12)}
+.tv-fw-note{font-size:12px;color:#c4b79e;line-height:1.7;letter-spacing:.03em}
+.tv-fw-note b{color:#e8d3a1;font-weight:500}
+/* 天氣 widget */
+.tv-wx{background:var(--white-soft);border:1px solid var(--sand);border-radius:10px;padding:30px 34px;margin-bottom:34px}
+.tv-wx-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:20px;border-bottom:1px dashed var(--sand);padding-bottom:14px}
+.tv-wx-head .t{font-family:var(--serif-tc);font-size:17px;font-weight:500;color:var(--espresso);letter-spacing:.08em}
+.tv-wx-head .src{font-family:var(--serif-en);font-size:11px;letter-spacing:.14em;color:var(--taupe-warm)}
+.tv-wx-days{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tv-wx-day{text-align:center;padding:16px 10px;background:var(--cream);border-radius:8px}
+.tv-wx-day .dy{font-family:var(--serif-en);font-size:12px;letter-spacing:.14em;color:var(--bronze);margin-bottom:10px}
+.tv-wx-ic{height:34px;margin-bottom:8px;display:flex;align-items:center;justify-content:center}
+.tv-wx-ic svg{width:34px;height:34px}
+.tv-wx-day .ws{font-size:13.5px;color:var(--espresso);margin-bottom:6px;min-height:2.6em;display:flex;align-items:center;justify-content:center;letter-spacing:.03em}
+.tv-wx-day .tp{font-family:var(--serif-en);font-size:15px;color:var(--umber);letter-spacing:.04em}
+.tv-wx-day .tp .hi{color:#b5603e;font-weight:600}.tv-wx-day .tp .lo{color:#4a7a9c;font-weight:600}
+.tv-wx-upd{text-align:right;font-size:11px;color:var(--taupe-warm);margin-top:12px;font-family:var(--serif-en);letter-spacing:.06em}
+/* 旅遊提醒 tiles */
+.tv-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:34px}
+.tv-tip{background:var(--white-soft);border:1px solid var(--sand);border-top:2px solid var(--gold);border-radius:6px;padding:22px}
+.tv-tip .k{font-family:var(--serif-en);font-size:11px;letter-spacing:.26em;color:var(--gold);margin-bottom:8px;font-weight:500}
+.tv-tip .h{font-family:var(--serif-tc);font-size:16px;font-weight:500;color:var(--espresso);margin-bottom:6px;letter-spacing:.06em}
+.tv-tip .b{font-size:13.5px;color:var(--umber);line-height:1.75}
+/* 租車 */
+.tv-rc-title{font-family:var(--serif-tc);font-size:17px;font-weight:500;color:var(--espresso);margin-bottom:16px;letter-spacing:.06em;text-align:center}
+.tv-rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tv-rc-card{display:block;background:var(--white-soft);border:1px solid var(--sand);border-radius:6px;padding:16px 18px;transition:.25s ease}
+.tv-rc-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 26px rgba(139,115,85,.1)}
+.tv-rc-card .n{font-family:var(--serif-tc);font-weight:500;font-size:15px;color:var(--espresso)}
+.tv-rc-card .n em{font-family:var(--serif-en);font-style:italic;font-size:12px;color:var(--bronze);margin-left:6px}
+.tv-rc-card .d{font-size:12.5px;color:var(--umber);margin-top:4px;line-height:1.6}
+.tv-rc-card .ar{color:var(--gold);font-size:13px;margin-top:8px;display:inline-block;letter-spacing:.04em}
+
+/* ============== BACK TO TOP ============== */
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:120;
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(42,31,24,.8);color:var(--gold-soft);
+  border:1px solid rgba(212,184,145,.4);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(42,31,24,.3);cursor:pointer;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .35s ease,transform .35s ease,background-color .25s ease;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{background:rgba(42,31,24,.95);border-color:var(--gold-soft)}
+
+@media (max-width:700px){
+  .tv-fw-in{padding:30px 24px}
+  .tv-fw-title{font-size:25px}
+  .tv-wx{padding:24px 20px}
+  .tv-wx-days{gap:8px}
+  .tv-wx-day{padding:12px 6px}
+  .tv-lead{margin-bottom:40px;font-size:14.5px}
+  .to-top{right:16px;bottom:16px;width:42px;height:42px}
+}
+@media (max-width:480px){
+  .tv-fw-btns{gap:8px}
+  .tv-btn-gold,.tv-btn-ghost{font-size:12.5px;padding:10px 16px}
+  .tv-wx-day .ws{font-size:12px}
+  .tv-wx-day .tp{font-size:13.5px}
+}
